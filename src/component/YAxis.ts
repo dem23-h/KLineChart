@@ -35,6 +35,8 @@ export interface YAxis extends Axis, Required<YAxisTemplate> {
   isFromZero: () => boolean
   isInCandle: () => boolean
   convertToNicePixel: (value: number) => number
+  /** `convertToPixel` before rounding: rounding turns a slow line into steps. */
+  convertToExactPixel: (value: number) => number
 }
 
 export type YAxisConstructor = new (parent: DrawPane) => YAxis
@@ -507,12 +509,16 @@ export default abstract class YAxisImp extends AxisImp implements YAxis {
   }
 
   convertToPixel(value: number): number {
+    return Math.round(this.convertToExactPixel(value))
+  }
+
+  convertToExactPixel(value: number): number {
     const range = this.getRange()
     const realValue = this.valueToRealValue(value, { range })
     const height = this.getBounding().height
     const { realFrom, realRange } = range
     const rate = (realValue - realFrom) / realRange
-    return this.reverse ? Math.round(rate * height) : Math.round((1 - rate) * height)
+    return this.reverse ? rate * height : (1 - rate) * height
   }
 
   convertToNicePixel(value: number): number {

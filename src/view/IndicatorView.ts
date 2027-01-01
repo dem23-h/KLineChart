@@ -194,8 +194,8 @@ export default class IndicatorView extends CandleBarView {
                       if (isNumber(currentCoordinate[figure.key]) && isNumber(nextCoordinate[figure.key])) {
                         lines[figureIndex].push({
                           coordinates: attrs?.coordinates ?? [
-                            { x: currentCoordinate.x, y: currentCoordinate[figure.key] },
-                            { x: nextCoordinate.x, y: nextCoordinate[figure.key] }
+                            { x: currentCoordinate.x, y: yAxis.convertToExactPixel(currentData![figure.key] as number) },
+                            { x: nextCoordinate.x, y: yAxis.convertToExactPixel(nextData![figure.key] as number) }
                           ],
                           styles: figureStyles as unknown as SmoothLineStyle
                         })
